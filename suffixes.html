@@ -29,10 +29,6 @@ body{margin:0;font:16px/1.55 'Segoe UI',system-ui,sans-serif;color:var(--ink);
 .tab.od.on{background:rgba(var(--ruby),.88)}
 .tab.bl.on{background:rgba(var(--garnet),.88)}
 .tab.fl.on{background:rgba(var(--teal),.88)}
-#q{flex:1 1 220px;min-width:170px;font-size:1rem;font-weight:600;padding:11px 15px;border-radius:14px;
- border:1px solid var(--line);background:rgba(0,0,0,.44);color:#fff}
-#q::placeholder{color:#c9b8e8}
-
 h1{font-size:1.8rem;margin:6px 0 2px;text-shadow:0 2px 16px rgba(0,0,0,.78)}
 .lede{margin:0 0 14px;color:#f3e9ff;text-shadow:0 1px 12px rgba(0,0,0,.72);font-size:.94rem}
 h2.sec{font-size:1.2rem;margin:26px 0 8px;text-shadow:0 2px 12px rgba(0,0,0,.78)}
@@ -177,24 +173,48 @@ body.nav-open #navBg{opacity:1;pointer-events:auto}
 #side a.nav.tm.on{background:rgba(var(--citrine),.85)}
 #side a.nav.hb.on{background:rgba(var(--emerald),.85)}
 #side a.nav.sx.on{background:rgba(var(--sapphire),.85)}
-.sfx{font-family:Consolas,ui-monospace,monospace;font-weight:900;letter-spacing:.5px}
-.sxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:11px}
-.sxcard{background:rgba(var(--sapphire),.60);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid var(--line);border-left:5px solid rgba(255,255,255,.55);border-radius:15px;padding:13px 15px;box-shadow:0 8px 24px rgba(0,0,0,.36)}
-.sxcard .sfx{font-size:1.45rem;display:block;line-height:1.1}
-.sxcard .cls{font-weight:800;font-size:.95rem;margin:3px 0 7px;display:block}
-.sxcard .pt{font-size:.90rem;margin:0 0 7px}
-.sxcard .eg{font-size:.85rem;background:rgba(0,0,0,.30);border-radius:9px;padding:6px 9px}
-.sxcard .eg b{color:#ffd75e;letter-spacing:.7px;font-size:0.82rem;text-transform:uppercase;display:block;margin-bottom:2px}
-.sxcard.ruby{background:rgba(var(--ruby),.60)}
-.sxcard.emerald{background:rgba(var(--emerald),.60)}
-.sxcard.teal{background:rgba(var(--teal),.60)}
-.sxcard.citrine{background:rgba(var(--citrine),.60)}
-.sxcard.garnet{background:rgba(var(--garnet),.60)}
-.sxcard.amethyst{background:rgba(var(--amethyst),.60)}
-.sxcard.topaz{background:rgba(var(--topaz),.62);color:#231a02}
-.sxcard.topaz .eg{background:rgba(0,0,0,.18)}
-.sxcard.topaz .eg b{color:#4a3500}
-.sxsec{scroll-margin-top:70px}
+.sfx{font-family:Consolas,ui-monospace,monospace;font-weight:800}
+#suffix-main{max-width:960px;overflow-wrap:anywhere}
+#suffix-main h1{padding:0;font-size:clamp(1.75rem,5vw,2.5rem);line-height:1.2}
+#suffix-main .lede{max-width:56ch;font-size:1rem;margin-top:.55rem;padding:0}
+#suffix-main h2{margin:1.25rem 0 .6rem;font-size:1.2rem}
+.sx-search,.sx-topic,.sx-reference{background:#151b30;border:1px solid #63708a;border-radius:14px}
+.sx-search{margin:1rem 0;padding:1rem}
+.sx-search label{display:block;margin-bottom:.5rem;font-weight:800}
+.sx-search #q{width:100%;min-width:0;min-height:48px;padding:.65rem .8rem;border:1px solid #8a9ab2;border-radius:10px;background:#0c1325;color:#f7f4ff;font:inherit}
+.sx-search #q::placeholder{color:#b9c5d8}
+.sx-search .count{font-size:1rem;margin:.5rem 0 0;color:#d2ddec}
+.sx-search .count:empty{margin:0}
+.sx-topic,.sx-reference{margin:.6rem 0;scroll-margin-top:5rem}
+.sx-topic summary,.sx-reference summary{min-height:44px;padding:.75rem 1rem;cursor:pointer;font-weight:750;color:#f3edff}
+.sx-topic summary::marker,.sx-reference summary::marker{color:#78e0cf}
+.sx-topic summary h3{display:inline;margin:0;font:inherit}
+.sx-topic summary .sx-preview{display:block;margin:.3rem 0 0 1.1rem;color:#c1cde0;font-size:.9rem;font-weight:500}
+.sx-topic[open] summary,.sx-reference[open] summary{border-bottom:1px solid #63708a}
+.sxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem;padding:.75rem}
+.sxcard{min-width:0;background:#202941;border:1px solid #61728e;border-left:4px solid var(--cue,#80dace);border-radius:12px;padding:.8rem}
+.sxcard.ruby,.sxcard.garnet{--cue:#ff9cae}
+.sxcard.emerald,.sxcard.teal{--cue:#83e4bb}
+.sxcard.citrine,.sxcard.topaz{--cue:#ffd58b}
+.sxcard.amethyst{--cue:#c9a7ff}
+.sxcard .sfx{display:block;margin:0;color:var(--cue,#80dace);font-size:1.35rem;line-height:1.25}
+.sxcard .cls{display:block;font-weight:750;margin:.25rem 0 .55rem}
+.sxcard .pt{margin:.55rem 0;font-size:1rem}
+.sxcard .eg{padding:.5rem .65rem;border-radius:9px;background:#151d30;color:#f3edff}
+.sxcard .eg b{display:block;margin:0;color:#d0deed}
+.sxcard .eg a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;color:#a9f4e3;text-underline-offset:.18em}
+.sx-reference>p,.sx-reference>ul,.sx-reference>.scroll{margin:.75rem 1rem}
+.sx-reference ul{padding-left:1.25rem}
+.sx-reference li{margin:.6rem 0}
+.sx-reference table{min-width:0;table-layout:fixed;font-size:.94rem}
+.sx-reference th[scope=col]:first-child{width:20%}
+.sx-reference th[scope=col]:nth-child(2){width:30%}
+.sx-reference th,.sx-reference td{padding:.5rem .35rem;overflow-wrap:anywhere}
+.sx-reference th[scope=row]{font-size:inherit;letter-spacing:normal;text-transform:none}
+#suffix-main :is(a,summary,input):focus-visible{outline:3px solid #79e4d3;outline-offset:3px}
+#suffix-main [hidden]{display:none}
+#menuBtn{min-height:44px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#side,#navBg{transition:none}}
 
 </style>
 <style id="grpMenuCSS">
@@ -243,6 +263,7 @@ sub,sup{font-size:.72rem}
 
 <style id="navbtnCSS">
 #navBtns{position:fixed;top:10px;right:12px;z-index:2147483000;display:flex;gap:7px;align-items:center}
+.study-layout-ready #navBtns :is(.nbHome,.nbAbsn){display:none}
 #navBtns a,#navBtns button{
   display:inline-block;font:700 .8rem 'Segoe UI',system-ui,sans-serif;
   padding:7px 13px;border-radius:22px;text-decoration:none;cursor:pointer;
@@ -309,285 +330,283 @@ sub,sup{font-size:.72rem}
 </nav>
 <div class="bar"><div class="barrow">
   <button id="menuBtn" type="button" aria-expanded="false" aria-controls="side">&#9776; Menu</button>
-  <input id="q" type="search" placeholder="Search suffixes, classes, drugs&hellip;" autocomplete="off">
 </div></div>
-<div class="wrap">
-
-<h1>&#128273; Suffix Quick Reference</h1>
-<p class="lede">Learn the ending, get the class and the nursing point for free. <b>26 suffixes</b>
-covering most of what gets tested. Search filters everything below.</p>
-
-<div class="card topaz">
- <h3 style="margin:0 0 6px;font-size:1.02rem">&#11088; The potassium cluster</h3>
- <p style="margin:5px 0"><b>-pril</b> &middot; <b>-sartan</b> &middot; <b>-one</b> (spironolactone, eplerenone)
- all <b>RAISE potassium</b>.</p>
- <p style="margin:5px 0">Teach every one of these patients to <mark>avoid salt substitutes</mark> &mdash;
- they are potassium chloride.</p>
- <p style="margin:5px 0" class="why">The diuretics below (-ide, -thiazide) do the opposite and drop it.
- Getting this pair straight is worth several questions.</p>
+<main class="wrap" id="suffix-main">
+<header>
+<h1>Drug suffixes</h1>
+<p class="lede">Open a topic to see drug endings, examples, and what to watch for. Use the ending as a clue and confirm the class from the full drug name.</p>
+</header>
+<div class="sx-search" role="search" aria-label="Drug suffix reference">
+  <label for="q">Find an ending, class, or drug</label>
+  <input id="q" type="search" placeholder="Try -dipine or amlodipine" autocomplete="off">
+  <p class="count" id="sxnote" role="status"></p>
 </div>
-
-<div class="card ruby">
- <h3 style="margin:0 0 6px;font-size:1.02rem">&#128680; Five suffixes that lie</h3>
- <p style="margin:5px 0">The shortcut works until it doesn't. These five are where it breaks:</p>
- <p style="margin:6px 0"><span class="sfx">-mycin</span> is <b>not</b> always an aminoglycoside.
- gentamicin, tobramycin and amikacin are. <b>Vancomycin</b> is a glycopeptide, <b>azithromycin</b> and
- <b>erythromycin</b> are macrolides, <b>clindamycin</b> is a lincosamide.
- <i>Reliable version: <b>-micin</b> and gentamicin/tobramycin/amikacin by name.</i></p>
- <p style="margin:6px 0"><span class="sfx">-ase</span> is any enzyme, not just a clot buster.
- The thrombolytics are specifically <b>-plase</b> (alteplase, tenecteplase, reteplase).
- pancrelipase is a digestive enzyme.</p>
- <p style="margin:6px 0"><span class="sfx">-ide</span> is far too common to mean loop diuretic
- (glipizide, chlorhexidine, amiloride). The loops are <b>-semide / -anide</b>:
- furosemide, torsemide, bumetanide.</p>
- <p style="margin:6px 0"><span class="sfx">-one</span> means potassium-sparing only in
- spironolactone and eplerenone. <b>prednisone</b>, <b>amiodarone</b> and <b>methadone</b> also end in -one
- and have nothing to do with potassium sparing.</p>
- <p style="margin:6px 0"><span class="sfx">-azole</span> spans three groups: antifungals
- (fluconazole), PPIs (omeprazole &mdash; really <b>-prazole</b>), and metronidazole, an antibiotic.
- Read the whole word.</p>
- <p style="margin:6px 0" class="why">Rule of thumb: use the suffix to narrow it down, then confirm with
- the drug name. Never answer on the ending alone.</p>
-</div>
-
-<div class="card sapphire">
- <h3 style="margin:0 0 6px;font-size:1.02rem">&#127919; How to use this</h3>
- <p style="margin:5px 0">Cover the middle column and say the class out loud from the ending.
- Then cover the right column and say the nursing point. Two passes a day beats one long session.</p>
- <p style="margin:5px 0">Tap any drug name below to open its full card.</p>
-</div>
-
-<p class="count" id="sxnote"></p>
-<h2 class="sec sxsec" id="cv">🫀 Heart &amp; blood pressure</h2>
-<div class="sxgrid">
+<h2 id="suffix-topics">Browse by topic</h2>
+<details class="sx-topic" id="cv" data-suffix-topic>
+  <summary><h3>Heart &amp; blood pressure</h3><span class="sx-preview">-pril · -sartan · -olol · +2 more</span></summary>
+  <div class="sxgrid">
   <div class="sxcard ruby" data-kw="potassium hyperkalemia blood pressure hypertension heart failure raas cough angioedema ace">
-   <span class="sfx">-pril</span>
+   <h4 class="sfx">-pril</h4>
    <span class="cls">ACE inhibitors</span>
-   <p class="pt">Monitor for dry cough &amp; angioedema; watch K&#8314; (hyperkalemia); 1st-dose hypotension</p>
-   <div class="eg"><b>For example</b>lisinopril, enalapril, ramipril, captopril, benazepril</div>
+   <p class="pt"><b>Nursing cue.</b> Monitor for dry cough &amp; angioedema; watch K&#8314; (hyperkalemia); 1st-dose hypotension</p>
+   <div class="eg"><b>Examples</b>lisinopril, enalapril, ramipril, captopril, benazepril</div>
   </div>
   <div class="sxcard ruby" data-kw="potassium hyperkalemia blood pressure hypertension raas arb pregnancy">
-   <span class="sfx">-sartan</span>
+   <h4 class="sfx">-sartan</h4>
    <span class="cls">ARBs</span>
-   <p class="pt">Like ACE-I but <b>NO cough</b>; still watch K&#8314;; teratogenic</p>
-   <div class="eg"><b>For example</b>losartan, valsartan, olmesartan, irbesartan</div>
+   <p class="pt"><b>Nursing cue.</b> Like ACE-I but <b>NO cough</b>; still watch K&#8314;; teratogenic</p>
+   <div class="eg"><b>Examples</b>losartan, valsartan, olmesartan, irbesartan</div>
   </div>
   <div class="sxcard ruby" data-kw="blood pressure hypertension heart rate bradycardia angina glucose diabetes hypoglycemia beta">
-   <span class="sfx">-olol</span>
+   <h4 class="sfx">-olol</h4>
    <span class="cls">Beta blockers</span>
-   <p class="pt">&darr;HR/BP; hold if HR &lt;60 or SBP &lt;90; <span class="never">don't stop abruptly</span>; masks hypoglycemia</p>
-   <div class="eg"><b>For example</b>metoprolol, atenolol, carvedilol, propranolol, labetalol</div>
+   <p class="pt"><b>Nursing cue.</b> &darr;HR/BP; hold if HR &lt;60 or SBP &lt;90; <span class="never">don't stop abruptly</span>; masks hypoglycemia</p>
+   <div class="eg"><b>Examples</b>metoprolol, atenolol, carvedilol, propranolol, labetalol</div>
   </div>
   <div class="sxcard garnet" data-kw="blood pressure hypertension angina calcium edema grapefruit">
-   <span class="sfx">-dipine</span>
+   <h4 class="sfx">-dipine</h4>
    <span class="cls">Ca&sup2;&#8314; channel blockers (dihydropyridine)</span>
-   <p class="pt">Peripheral edema, reflex tachycardia; avoid grapefruit juice</p>
-   <div class="eg"><b>For example</b>amlodipine, nifedipine, nicardipine, felodipine</div>
+   <p class="pt"><b>Nursing cue.</b> Peripheral edema, reflex tachycardia; avoid grapefruit juice</p>
+   <div class="eg"><b>Examples</b>amlodipine, nifedipine, nicardipine, felodipine</div>
   </div>
   <div class="sxcard garnet" data-kw="cholesterol lipids ldl muscle rhabdomyolysis liver lft">
-   <span class="sfx">-statin</span>
+   <h4 class="sfx">-statin</h4>
    <span class="cls">HMG-CoA reductase inhibitors</span>
-   <p class="pt">Take in evening; <mark>report muscle pain</mark> (rhabdomyolysis); monitor LFTs</p>
-   <div class="eg"><b>For example</b>atorvastatin, simvastatin, rosuvastatin, pravastatin</div>
+   <p class="pt"><b>Nursing cue.</b> Take in evening; <mark>report muscle pain</mark> (rhabdomyolysis); monitor LFTs</p>
+   <div class="eg"><b>Examples</b>atorvastatin, simvastatin, rosuvastatin, pravastatin</div>
   </div>
-</div>
-<h2 class="sec sxsec" id="clot">🩸 Clotting &amp; bleeding</h2>
-<div class="sxgrid">
+  </div>
+</details>
+<details class="sx-topic" id="clot" data-suffix-topic>
+  <summary><h3>Clotting &amp; bleeding</h3><span class="sx-preview">-parin · -plase</span></summary>
+  <div class="sxgrid">
   <div class="sxcard ruby" data-kw="anticoagulant blood thinner clot bleeding aptt protamine dvt pe">
-   <span class="sfx">-parin</span>
+   <h4 class="sfx">-parin</h4>
    <span class="cls">Heparins / LMWH</span>
-   <p class="pt">Bleeding; monitor aPTT (heparin) / no routine labs (enoxaparin); antidote <b>protamine</b></p>
-   <div class="eg"><b>For example</b>heparin, enoxaparin, dalteparin</div>
+   <p class="pt"><b>Nursing cue.</b> Bleeding; monitor aPTT (heparin) / no routine labs (enoxaparin); antidote <b>protamine</b></p>
+   <div class="eg"><b>Examples</b>heparin, enoxaparin, dalteparin</div>
   </div>
-  <div class="sxcard ruby" data-kw="anticoagulant clot stroke mi bleeding thrombolytic tpa">
-   <span class="sfx">-ase</span>
+  <div class="sxcard ruby" data-kw="anticoagulant clot stroke mi bleeding thrombolytic tpa -ase">
+   <h4 class="sfx">-plase</h4>
    <span class="cls">Thrombolytics ("clot busters")</span>
-   <p class="pt">Massive bleeding risk; strict time window; many contraindications</p>
-   <div class="eg"><b>For example</b>alteplase, tenecteplase, reteplase</div>
+   <p class="pt"><b>Nursing cue.</b> Massive bleeding risk; strict time window; many contraindications</p>
+   <div class="eg"><b>Examples</b>alteplase, tenecteplase, reteplase</div>
   </div>
-</div>
-<h2 class="sec sxsec" id="gi">🍽️ Stomach &amp; gut</h2>
-<div class="sxgrid">
+  </div>
+</details>
+<details class="sx-topic" id="gi" data-suffix-topic>
+  <summary><h3>Stomach &amp; gut</h3><span class="sx-preview">-prazole · -tidine · -setron</span></summary>
+  <div class="sxgrid">
   <div class="sxcard citrine" data-kw="acid reflux gerd ulcer heartburn calcium magnesium b12 cdiff ppi">
-   <span class="sfx">-prazole</span>
+   <h4 class="sfx">-prazole</h4>
    <span class="cls">Proton pump inhibitors</span>
-   <p class="pt">Take <b>before meals</b>; long-term &rarr; &darr;Ca/Mg/B12, <i>C. diff</i>, fractures</p>
-   <div class="eg"><b>For example</b>omeprazole, pantoprazole, esomeprazole, lansoprazole</div>
+   <p class="pt"><b>Nursing cue.</b> Take <b>before meals</b>; long-term &rarr; &darr;Ca/Mg/B12, <i>C. diff</i>, fractures</p>
+   <div class="eg"><b>Examples</b>omeprazole, pantoprazole, esomeprazole, lansoprazole</div>
   </div>
   <div class="sxcard citrine" data-kw="acid reflux gerd ulcer heartburn histamine">
-   <span class="sfx">-tidine</span>
+   <h4 class="sfx">-tidine</h4>
    <span class="cls">H&#8322; receptor blockers</span>
-   <p class="pt">Take at bedtime; <b>famotidine preferred</b> (cimetidine = many interactions)</p>
-   <div class="eg"><b>For example</b>famotidine, cimetidine, nizatidine</div>
+   <p class="pt"><b>Nursing cue.</b> Take at bedtime; <b>famotidine preferred</b> (cimetidine = many interactions)</p>
+   <div class="eg"><b>Examples</b>famotidine, cimetidine, nizatidine</div>
   </div>
   <div class="sxcard citrine" data-kw="nausea vomiting emesis qt antiemetic">
-   <span class="sfx">-setron</span>
+   <h4 class="sfx">-setron</h4>
    <span class="cls">Antiemetics (5-HT&#8323;)</span>
-   <p class="pt">QT prolongation; ondansetron for N/V</p>
-   <div class="eg"><b>For example</b>ondansetron, granisetron, palonosetron</div>
+   <p class="pt"><b>Nursing cue.</b> QT prolongation; ondansetron for N/V</p>
+   <div class="eg"><b>Examples</b>ondansetron, granisetron, palonosetron</div>
   </div>
-</div>
-<h2 class="sec sxsec" id="abx">🦠 Anti-infectives</h2>
-<div class="sxgrid">
+  </div>
+</details>
+<details class="sx-topic" id="abx" data-suffix-topic>
+  <summary><h3>Anti-infectives</h3><span class="sx-preview">-floxacin · -cycline · -mycin / -micin · +5 more</span></summary>
+  <div class="sxgrid">
   <div class="sxcard emerald" data-kw="antibiotic infection tendon achilles qt sun photosensitivity">
-   <span class="sfx">-floxacin</span>
+   <h4 class="sfx">-floxacin</h4>
    <span class="cls">Fluoroquinolones</span>
-   <p class="pt"><span class="never">Tendon rupture</span>, QT prolongation, photosensitivity; avoid in children</p>
-   <div class="eg"><b>For example</b>ciprofloxacin, levofloxacin, moxifloxacin</div>
+   <p class="pt"><b>Nursing cue.</b> <span class="never">Tendon rupture</span>, QT prolongation, photosensitivity; avoid in children</p>
+   <div class="eg"><b>Examples</b>ciprofloxacin, levofloxacin, moxifloxacin</div>
   </div>
   <div class="sxcard emerald" data-kw="antibiotic infection dairy calcium sun photosensitivity teeth pregnancy">
-   <span class="sfx">-cycline</span>
+   <h4 class="sfx">-cycline</h4>
    <span class="cls">Tetracyclines</span>
-   <p class="pt">No dairy/antacids; photosensitivity; not in &lt;8 yr or pregnancy (teeth)</p>
-   <div class="eg"><b>For example</b>doxycycline, minocycline, tetracycline</div>
+   <p class="pt"><b>Nursing cue.</b> No dairy/antacids; photosensitivity; not in &lt;8 yr or pregnancy (teeth)</p>
+   <div class="eg"><b>Examples</b>doxycycline, minocycline, tetracycline</div>
   </div>
   <div class="sxcard emerald" data-kw="antibiotic infection kidney nephrotoxic ears hearing ototoxic trough peak creatinine">
-   <span class="sfx">-mycin / -micin</span>
+   <h4 class="sfx">-mycin / -micin</h4>
    <span class="cls">Aminoglycosides</span>
-   <p class="pt">Nephrotoxic &amp; ototoxic &mdash; monitor <b>trough</b>, creatinine, hearing</p>
-   <div class="eg"><b>For example</b>gentamicin, tobramycin, amikacin</div>
+   <p class="pt"><b>Nursing cue.</b> Nephrotoxic &amp; ototoxic &mdash; monitor <b>trough</b>, creatinine, hearing</p>
+   <div class="eg"><b>Examples</b>gentamicin, tobramycin, amikacin</div>
   </div>
   <div class="sxcard emerald" data-kw="antibiotic infection allergy anaphylaxis penicillin">
-   <span class="sfx">-cillin</span>
+   <h4 class="sfx">-cillin</h4>
    <span class="cls">Penicillins</span>
-   <p class="pt">Ask about allergy (cross-reacts with cephalosporins); anaphylaxis risk</p>
-   <div class="eg"><b>For example</b>penicillin G, amoxicillin, ampicillin, piperacillin</div>
+   <p class="pt"><b>Nursing cue.</b> Ask about allergy (cross-reacts with cephalosporins); anaphylaxis risk</p>
+   <div class="eg"><b>Examples</b>penicillin G, amoxicillin, ampicillin, piperacillin</div>
   </div>
   <div class="sxcard emerald" data-kw="antibiotic infection allergy penicillin alcohol disulfiram">
-   <span class="sfx">cef- / ceph-</span>
+   <h4 class="sfx">cef- / ceph-</h4>
    <span class="cls">Cephalosporins</span>
-   <p class="pt">Cross-allergy with PCN; no alcohol (disulfiram rxn with some)</p>
-   <div class="eg"><b>For example</b>cefazolin, ceftriaxone, cephalexin, cefepime</div>
+   <p class="pt"><b>Nursing cue.</b> Cross-allergy with PCN; no alcohol (disulfiram rxn with some)</p>
+   <div class="eg"><b>Examples</b>cefazolin, ceftriaxone, cephalexin, cefepime</div>
   </div>
   <div class="sxcard emerald" data-kw="antibiotic infection qt stomach gi interactions">
-   <span class="sfx">-thromycin</span>
+   <h4 class="sfx">-thromycin</h4>
    <span class="cls">Macrolides</span>
-   <p class="pt">QT prolongation, GI upset; many drug interactions</p>
-   <div class="eg"><b>For example</b>azithromycin, erythromycin, clarithromycin</div>
+   <p class="pt"><b>Nursing cue.</b> QT prolongation, GI upset; many drug interactions</p>
+   <div class="eg"><b>Examples</b>azithromycin, erythromycin, clarithromycin</div>
   </div>
   <div class="sxcard teal" data-kw="antiviral infection herpes hiv influenza flu kidney renal adherence">
-   <span class="sfx">-vir</span>
+   <h4 class="sfx">-vir</h4>
    <span class="cls">Antivirals</span>
-   <p class="pt">Adherence critical; renal dosing</p>
-   <div class="eg"><b>For example</b>acyclovir, valacyclovir, oseltamivir, ritonavir</div>
+   <p class="pt"><b>Nursing cue.</b> Adherence critical; renal dosing</p>
+   <div class="eg"><b>Examples</b>acyclovir, valacyclovir, oseltamivir, ritonavir</div>
   </div>
   <div class="sxcard teal" data-kw="antifungal fungus yeast liver hepatotoxic interactions">
-   <span class="sfx">-azole</span>
+   <h4 class="sfx">-azole</h4>
    <span class="cls">Antifungals / some PPIs</span>
-   <p class="pt">Hepatotoxic (antifungals); many interactions</p>
-   <div class="eg"><b>For example</b>fluconazole, ketoconazole, itraconazole</div>
+   <p class="pt"><b>Nursing cue.</b> Hepatotoxic (antifungals); many interactions</p>
+   <div class="eg"><b>Examples</b>fluconazole, ketoconazole, itraconazole</div>
   </div>
-</div>
-<h2 class="sec sxsec" id="diur">🚽 Diuretics</h2>
-<div class="sxgrid">
-  <div class="sxcard sapphire" data-kw="diuretic water pill potassium hypokalemia edema heart failure hearing ototoxic weight">
-   <span class="sfx">-ide (furosem-)</span>
+  </div>
+</details>
+<details class="sx-topic" id="diur" data-suffix-topic>
+  <summary><h3>Diuretics</h3><span class="sx-preview">-semide / -anide · -thiazide</span></summary>
+  <div class="sxgrid">
+  <div class="sxcard sapphire" data-kw="diuretic water pill potassium hypokalemia edema heart failure hearing ototoxic weight -ide">
+   <h4 class="sfx">-semide / -anide</h4>
    <span class="cls">Loop diuretics</span>
-   <p class="pt">&darr;K&#8314;; <b>ototoxic if pushed fast</b>; monitor K&#8314;, daily weights, I&amp;O</p>
-   <div class="eg"><b>For example</b>furosemide, bumetanide, torsemide</div>
+   <p class="pt"><b>Nursing cue.</b> &darr;K&#8314;; <b>ototoxic if pushed fast</b>; monitor K&#8314;, daily weights, I&amp;O</p>
+   <div class="eg"><b>Examples</b>furosemide, bumetanide, torsemide</div>
   </div>
   <div class="sxcard sapphire" data-kw="diuretic water pill potassium hypokalemia blood pressure hypertension glucose uric gout calcium sulfa">
-   <span class="sfx">-thiazide</span>
+   <h4 class="sfx">-thiazide</h4>
    <span class="cls">Thiazide diuretics</span>
-   <p class="pt">&darr;K&#8314;, &uarr;glucose/uric acid/Ca&sup2;&#8314;; sulfa allergy caution</p>
-   <div class="eg"><b>For example</b>hydrochlorothiazide, chlorothiazide, metolazone</div>
+   <p class="pt"><b>Nursing cue.</b> &darr;K&#8314;, &uarr;glucose/uric acid/Ca&sup2;&#8314;; sulfa allergy caution</p>
+   <div class="eg"><b>Examples</b>hydrochlorothiazide, chlorothiazide, metolazone</div>
   </div>
-</div>
-<h2 class="sec sxsec" id="resp">🫁 Lungs &amp; steroids</h2>
-<div class="sxgrid">
+  </div>
+</details>
+<details class="sx-topic" id="resp" data-suffix-topic>
+  <summary><h3>Lungs &amp; steroids</h3><span class="sx-preview">-terol · -sone / -olone</span></summary>
+  <div class="sxgrid">
   <div class="sxcard teal" data-kw="asthma copd inhaler bronchodilator rescue wheeze breathing tremor">
-   <span class="sfx">-terol</span>
+   <h4 class="sfx">-terol</h4>
    <span class="cls">Beta-2 agonists (bronchodilators)</span>
-   <p class="pt"><b>Rescue</b> (albuterol) vs <b>prevention</b> (salmeterol); tachycardia, tremor</p>
-   <div class="eg"><b>For example</b>albuterol, salmeterol, formoterol, levalbuterol</div>
+   <p class="pt"><b>Nursing cue.</b> <b>Rescue</b> (albuterol) vs <b>prevention</b> (salmeterol); tachycardia, tremor</p>
+   <div class="eg"><b>Examples</b>albuterol, salmeterol, formoterol, levalbuterol</div>
   </div>
-  <div class="sxcard topaz" data-kw="steroid corticosteroid glucose blood sugar infection immune taper adrenal inflammation">
-   <span class="sfx">-sone / -olone</span>
+  <div class="sxcard citrine" data-kw="steroid corticosteroid glucose blood sugar infection immune taper adrenal inflammation">
+   <h4 class="sfx">-sone / -olone</h4>
    <span class="cls">Corticosteroids</span>
-   <p class="pt">&uarr;glucose, infection risk, &darr;immunity; <span class="never">never stop abruptly (taper)</span>; take with food</p>
-   <div class="eg"><b>For example</b>prednisone, methylprednisolone, dexamethasone, hydrocortisone</div>
+   <p class="pt"><b>Nursing cue.</b> &uarr;glucose, infection risk, &darr;immunity; <span class="never">never stop abruptly (taper)</span>; take with food</p>
+   <div class="eg"><b>Examples</b>prednisone, methylprednisolone, dexamethasone, hydrocortisone</div>
   </div>
-</div>
-<h2 class="sec sxsec" id="other">🧰 Everything else</h2>
-<div class="sxgrid">
+  </div>
+</details>
+<details class="sx-topic" id="other" data-suffix-topic>
+  <summary><h3>Bone, nervous system &amp; labor medications</h3><span class="sx-preview">-dronate · -pam / -lam · -trigine · +3 more</span></summary>
+  <div class="sxgrid">
   <div class="sxcard amethyst" data-kw="osteoporosis bone calcium esophagitis upright water">
-   <span class="sfx">-dronate</span>
+   <h4 class="sfx">-dronate</h4>
    <span class="cls">Bisphosphonates</span>
-   <p class="pt">Take with a full glass of water, <mark>sit upright 30 min</mark> (esophagitis)</p>
-   <div class="eg"><b>For example</b>alendronate, risedronate, ibandronate, zoledronic acid</div>
+   <p class="pt"><b>Nursing cue.</b> Take with a full glass of water, <mark>sit upright 30 min</mark> (esophagitis)</p>
+   <div class="eg"><b>Examples</b>alendronate, risedronate, ibandronate, zoledronic acid</div>
   </div>
   <div class="sxcard amethyst" data-kw="anxiety sedation sleep seizure fall dependence flumazenil benzo">
-   <span class="sfx">-pam / -lam</span>
+   <h4 class="sfx">-pam / -lam</h4>
    <span class="cls">Benzodiazepines</span>
-   <p class="pt">Sedation, fall risk, dependence; antidote <b>flumazenil</b></p>
-   <div class="eg"><b>For example</b>lorazepam, diazepam, midazolam, alprazolam</div>
+   <p class="pt"><b>Nursing cue.</b> Sedation, fall risk, dependence; antidote <b>flumazenil</b></p>
+   <div class="eg"><b>Examples</b>lorazepam, diazepam, midazolam, alprazolam</div>
   </div>
   <div class="sxcard ruby" data-kw="lamotrigine lamictal seizure epilepsy bipolar mood stabilizer rash stevens johnson sjs toxic epidermal necrolysis titrate slowly">
-   <span class="sfx">-trigine</span>
+   <h4 class="sfx">-trigine</h4>
    <span class="cls">Anticonvulsant &amp; mood stabilizer</span>
-   <p class="pt"><mark>Any new rash &rarr; stop and call</mark> &mdash; boxed warning for Stevens&ndash;Johnson syndrome. Titrate up slowly; restarting after a gap goes back to the low dose</p>
-   <div class="eg"><b>For example</b>lamotrigine</div>
+   <p class="pt"><b>Nursing cue.</b> <mark>Any new rash &rarr; stop and call</mark> &mdash; boxed warning for Stevens&ndash;Johnson syndrome. Titrate up slowly; restarting after a gap goes back to the low dose</p>
+   <div class="eg"><b>Examples</b>lamotrigine</div>
   </div>
   <div class="sxcard garnet" data-kw="carboprost hemabate dinoprostone cervidil misoprostol cytotec prostaglandin uterotonic cervical ripening labor induction postpartum hemorrhage asthma bronchospasm diarrhea fever obstetric">
-   <span class="sfx">-prost</span>
+   <h4 class="sfx">-prost</h4>
    <span class="cls">Prostaglandins</span>
-   <p class="pt">Ripen the cervix and contract the uterus. <mark>Hold carboprost in asthma</mark> &mdash; prostaglandins bronchoconstrict. Diarrhea, nausea and fever are expected, not a surprise</p>
-   <div class="eg"><b>For example</b>carboprost (Hemabate), dinoprostone (Cervidil), misoprostol (Cytotec)</div>
+   <p class="pt"><b>Nursing cue.</b> Ripen the cervix and contract the uterus. <mark>Hold carboprost in asthma</mark> &mdash; prostaglandins bronchoconstrict. Diarrhea, nausea and fever are expected, not a surprise</p>
+   <div class="eg"><b>Examples</b>carboprost (Hemabate), dinoprostone (Cervidil), misoprostol (Cytotec)</div>
   </div>
   <div class="sxcard garnet" data-kw="methylergonovine methergine ergonovine ergot uterotonic postpartum hemorrhage pph uterine atony blood pressure hypertension preeclampsia obstetric">
-   <span class="sfx">-ergonovine</span>
+   <h4 class="sfx">-ergonovine</h4>
    <span class="cls">Ergot alkaloid uterotonic</span>
-   <p class="pt">Clamps the uterus down after delivery to stop bleeding. <mark>Take the BP before every dose</mark> &mdash; it raises it, so it is contraindicated in hypertension and preeclampsia</p>
-   <div class="eg"><b>For example</b>methylergonovine (Methergine), ergonovine</div>
+   <p class="pt"><b>Nursing cue.</b> Clamps the uterus down after delivery to stop bleeding. <mark>Take the BP before every dose</mark> &mdash; it raises it, so it is contraindicated in hypertension and preeclampsia</p>
+   <div class="eg"><b>Examples</b>methylergonovine (Methergine), ergonovine</div>
   </div>
   <div class="sxcard amethyst" data-kw="anesthetic numbing pain local allergy toxicity">
-   <span class="sfx">-caine</span>
+   <h4 class="sfx">-caine</h4>
    <span class="cls">Local anesthetics</span>
-   <p class="pt">Watch for systemic toxicity, allergy</p>
-   <div class="eg"><b>For example</b>lidocaine, bupivacaine, benzocaine</div>
+   <p class="pt"><b>Nursing cue.</b> Watch for systemic toxicity, allergy</p>
+   <div class="eg"><b>Examples</b>lidocaine, bupivacaine, benzocaine</div>
   </div>
-</div>
+  </div>
+</details>
 
 
-<h2 class="sec sxsec" id="table">&#128203; The whole table on one screen</h2>
-<p class="count">All 29 suffixes &mdash; scroll sideways if it runs off.</p>
+<div id="suffix-reference">
+<h2>Compare and double-check</h2>
+<details class="sx-reference" id="potassium">
+  <summary>Potassium-raising and potassium-lowering drugs</summary>
+  <ul>
+    <li><b>Can raise potassium.</b> Drugs ending in <b>-pril</b> or <b>-sartan</b>, plus spironolactone and eplerenone.</li>
+    <li><b>Check salt substitutes.</b> Teach patients taking these drugs to check for potassium chloride before using a salt substitute.</li>
+    <li><b>Can lower potassium.</b> Loop diuretics such as furosemide and thiazide diuretics.</li>
+  </ul>
+</details>
+<details class="sx-reference" id="exceptions">
+  <summary>Five look-alike endings</summary>
+  <ul>
+    <li><b>-mycin / -micin.</b> Learn the aminoglycoside examples gentamicin, tobramycin, and amikacin by name. Vancomycin is a glycopeptide. Azithromycin and erythromycin are macrolides. Clindamycin is a lincosamide.</li>
+    <li><b>-ase.</b> Pancrelipase is a digestive enzyme. The clot busters in this guide end in <b>-plase</b>, as in alteplase, tenecteplase, and reteplase.</li>
+    <li><b>-ide.</b> This ending also appears in glipizide, chlorhexidine, and amiloride. Learn the loop examples furosemide, torsemide, and bumetanide by name.</li>
+    <li><b>-one.</b> Learn spironolactone and eplerenone as potassium-sparing examples. Prednisone, amiodarone, and methadone belong to other classes.</li>
+    <li><b>-azole.</b> Compare fluconazole (antifungal), omeprazole (proton pump inhibitor ending in <b>-prazole</b>), and metronidazole (antibiotic).</li>
+  </ul>
+</details>
+<details class="sx-reference" id="table">
+<summary>Full comparison table</summary>
 <div class="scroll"><table>
-<thead><tr><th>Suffix</th><th>Drug class</th><th>Key nursing point</th></tr></thead>
+<thead><tr><th scope="col">Suffix</th><th scope="col">Drug class</th><th scope="col">Nursing cue</th></tr></thead>
 <tbody>
-<tr><td><span class="sfx">-pril</span></td><td>ACE inhibitors</td><td>Monitor for dry cough &amp; angioedema; watch K&#8314; (hyperkalemia); 1st-dose hypotension</td></tr>
-<tr><td><span class="sfx">-sartan</span></td><td>ARBs</td><td>Like ACE-I but NO cough; still watch K&#8314;; teratogenic</td></tr>
-<tr><td><span class="sfx">-olol</span></td><td>Beta blockers</td><td>&darr;HR/BP; hold if HR &lt;60 or SBP &lt;90; don't stop abruptly; masks hypoglycemia</td></tr>
-<tr><td><span class="sfx">-dipine</span></td><td>Ca&sup2;&#8314; channel blockers (dihydropyridine)</td><td>Peripheral edema, reflex tachycardia; avoid grapefruit juice</td></tr>
-<tr><td><span class="sfx">-statin</span></td><td>HMG-CoA reductase inhibitors</td><td>Take in evening; report muscle pain (rhabdomyolysis); monitor LFTs</td></tr>
-<tr><td><span class="sfx">-pril/-sartan/-one</span></td><td>RAAS + K&#8314;-sparing</td><td>All raise potassium &mdash; teach to avoid salt substitutes</td></tr>
-<tr><td><span class="sfx">-prazole</span></td><td>Proton pump inhibitors</td><td>Take before meals; long-term &rarr; &darr;Ca/Mg/B12, <i>C. diff</i>, fractures</td></tr>
-<tr><td><span class="sfx">-tidine</span></td><td>H&#8322; receptor blockers</td><td>Take at bedtime; famotidine preferred (cimetidine = many interactions)</td></tr>
-<tr><td><span class="sfx">-parin</span></td><td>Heparins / LMWH</td><td>Bleeding; monitor aPTT (heparin) / no routine labs (enoxaparin); antidote protamine</td></tr>
-<tr><td><span class="sfx">-ase</span></td><td>Thrombolytics ("clot busters")</td><td>Massive bleeding risk; strict time window; many contraindications</td></tr>
-<tr><td><span class="sfx">-floxacin</span></td><td>Fluoroquinolones</td><td>Tendon rupture, QT prolongation, photosensitivity; avoid in children</td></tr>
-<tr><td><span class="sfx">-cycline</span></td><td>Tetracyclines</td><td>No dairy/antacids; photosensitivity; not in &lt;8 yr or pregnancy (teeth)</td></tr>
-<tr><td><span class="sfx">-mycin/-micin</span></td><td>Aminoglycosides</td><td>Nephrotoxic &amp; ototoxic &mdash; monitor trough, creatinine, hearing</td></tr>
-<tr><td><span class="sfx">-cillin</span></td><td>Penicillins</td><td>Ask about allergy (cross-reacts with cephalosporins); anaphylaxis risk</td></tr>
-<tr><td><span class="sfx">cef-/-cef</span></td><td>Cephalosporins</td><td>Cross-allergy with PCN; no alcohol (disulfiram rxn with some)</td></tr>
-<tr><td><span class="sfx">-thromycin</span></td><td>Macrolides</td><td>QT prolongation, GI upset; many drug interactions</td></tr>
-<tr><td><span class="sfx">-ide (furosem-)</span></td><td>Loop diuretics</td><td>&darr;K&#8314;; ototoxic if pushed fast; monitor K&#8314;, daily weights, I&amp;O</td></tr>
-<tr><td><span class="sfx">-thiazide</span></td><td>Thiazide diuretics</td><td>&darr;K&#8314;, &uarr;glucose/uric acid/Ca&sup2;&#8314;; sulfa allergy caution</td></tr>
-<tr><td><span class="sfx">-terol</span></td><td>Beta-2 agonists (bronchodilators)</td><td>Rescue (albuterol) vs prevention (salmeterol); tachycardia, tremor</td></tr>
-<tr><td><span class="sfx">-sone/-olone</span></td><td>Corticosteroids</td><td>&uarr;glucose, infection risk, &darr;immunity; never stop abruptly (taper); take with food</td></tr>
-<tr><td><span class="sfx">-vir</span></td><td>Antivirals</td><td>Adherence critical; renal dosing</td></tr>
-<tr><td><span class="sfx">-azole</span></td><td>Antifungals / some PPIs</td><td>Hepatotoxic (antifungals); many interactions</td></tr>
-<tr><td><span class="sfx">-dronate</span></td><td>Bisphosphonates</td><td>Take with full glass water, sit upright 30 min (esophagitis)</td></tr>
-<tr><td><span class="sfx">-setron</span></td><td>Antiemetics (5-HT&#8323;)</td><td>QT prolongation; ondansetron for N/V</td></tr>
-<tr><td><span class="sfx">-pam/-lam</span></td><td>Benzodiazepines</td><td>Sedation, fall risk, dependence; antidote flumazenil</td></tr>
-<tr><td><span class="sfx">-trigine</span></td><td>Anticonvulsant &amp; mood stabilizer</td><td>Any new rash &rarr; stop and report &mdash; boxed warning for Stevens&ndash;Johnson syndrome; titrate up slowly</td></tr>
-<tr><td><span class="sfx">-prost</span></td><td>Prostaglandins</td><td>Ripen the cervix and contract the uterus; hold carboprost in asthma &mdash; expect diarrhea, nausea and fever</td></tr>
-<tr><td><span class="sfx">-ergonovine</span></td><td>Ergot alkaloid uterotonic</td><td>Stops postpartum bleeding; check BP before every dose &mdash; contraindicated in hypertension &amp; preeclampsia</td></tr>
-<tr><td><span class="sfx">-caine</span></td><td>Local anesthetics</td><td>Watch for systemic toxicity, allergy</td></tr>
+<tr><th scope="row"><span class="sfx">-pril</span></th><td>ACE inhibitors</td><td>Monitor for dry cough &amp; angioedema; watch K&#8314; (hyperkalemia); 1st-dose hypotension</td></tr>
+<tr><th scope="row"><span class="sfx">-sartan</span></th><td>ARBs</td><td>Like ACE-I but NO cough; still watch K&#8314;; teratogenic</td></tr>
+<tr><th scope="row"><span class="sfx">-olol</span></th><td>Beta blockers</td><td>&darr;HR/BP; hold if HR &lt;60 or SBP &lt;90; don't stop abruptly; masks hypoglycemia</td></tr>
+<tr><th scope="row"><span class="sfx">-dipine</span></th><td>Ca&sup2;&#8314; channel blockers (dihydropyridine)</td><td>Peripheral edema, reflex tachycardia; avoid grapefruit juice</td></tr>
+<tr><th scope="row"><span class="sfx">-statin</span></th><td>HMG-CoA reductase inhibitors</td><td>Take in evening; report muscle pain (rhabdomyolysis); monitor LFTs</td></tr>
+<tr><th scope="row"><span class="sfx">-pril/-sartan/-one</span></th><td>RAAS + K&#8314;-sparing</td><td>All raise potassium &mdash; teach to avoid salt substitutes</td></tr>
+<tr><th scope="row"><span class="sfx">-prazole</span></th><td>Proton pump inhibitors</td><td>Take before meals; long-term &rarr; &darr;Ca/Mg/B12, <i>C. diff</i>, fractures</td></tr>
+<tr><th scope="row"><span class="sfx">-tidine</span></th><td>H&#8322; receptor blockers</td><td>Take at bedtime; famotidine preferred (cimetidine = many interactions)</td></tr>
+<tr><th scope="row"><span class="sfx">-parin</span></th><td>Heparins / LMWH</td><td>Bleeding; monitor aPTT (heparin) / no routine labs (enoxaparin); antidote protamine</td></tr>
+<tr><th scope="row"><span class="sfx">-plase</span></th><td>Thrombolytics ("clot busters")</td><td>Massive bleeding risk; strict time window; many contraindications</td></tr>
+<tr><th scope="row"><span class="sfx">-floxacin</span></th><td>Fluoroquinolones</td><td>Tendon rupture, QT prolongation, photosensitivity; avoid in children</td></tr>
+<tr><th scope="row"><span class="sfx">-cycline</span></th><td>Tetracyclines</td><td>No dairy/antacids; photosensitivity; not in &lt;8 yr or pregnancy (teeth)</td></tr>
+<tr><th scope="row"><span class="sfx">-mycin/-micin</span></th><td>Aminoglycosides</td><td>Nephrotoxic &amp; ototoxic &mdash; monitor trough, creatinine, hearing</td></tr>
+<tr><th scope="row"><span class="sfx">-cillin</span></th><td>Penicillins</td><td>Ask about allergy (cross-reacts with cephalosporins); anaphylaxis risk</td></tr>
+<tr><th scope="row"><span class="sfx">cef-/-cef</span></th><td>Cephalosporins</td><td>Cross-allergy with PCN; no alcohol (disulfiram rxn with some)</td></tr>
+<tr><th scope="row"><span class="sfx">-thromycin</span></th><td>Macrolides</td><td>QT prolongation, GI upset; many drug interactions</td></tr>
+<tr><th scope="row"><span class="sfx">-semide / -anide</span></th><td>Loop diuretics</td><td>&darr;K&#8314;; ototoxic if pushed fast; monitor K&#8314;, daily weights, I&amp;O</td></tr>
+<tr><th scope="row"><span class="sfx">-thiazide</span></th><td>Thiazide diuretics</td><td>&darr;K&#8314;, &uarr;glucose/uric acid/Ca&sup2;&#8314;; sulfa allergy caution</td></tr>
+<tr><th scope="row"><span class="sfx">-terol</span></th><td>Beta-2 agonists (bronchodilators)</td><td>Rescue (albuterol) vs prevention (salmeterol); tachycardia, tremor</td></tr>
+<tr><th scope="row"><span class="sfx">-sone/-olone</span></th><td>Corticosteroids</td><td>&uarr;glucose, infection risk, &darr;immunity; never stop abruptly (taper); take with food</td></tr>
+<tr><th scope="row"><span class="sfx">-vir</span></th><td>Antivirals</td><td>Adherence critical; renal dosing</td></tr>
+<tr><th scope="row"><span class="sfx">-azole</span></th><td>Antifungals / some PPIs</td><td>Hepatotoxic (antifungals); many interactions</td></tr>
+<tr><th scope="row"><span class="sfx">-dronate</span></th><td>Bisphosphonates</td><td>Take with full glass water, sit upright 30 min (esophagitis)</td></tr>
+<tr><th scope="row"><span class="sfx">-setron</span></th><td>Antiemetics (5-HT&#8323;)</td><td>QT prolongation; ondansetron for N/V</td></tr>
+<tr><th scope="row"><span class="sfx">-pam/-lam</span></th><td>Benzodiazepines</td><td>Sedation, fall risk, dependence; antidote flumazenil</td></tr>
+<tr><th scope="row"><span class="sfx">-trigine</span></th><td>Anticonvulsant &amp; mood stabilizer</td><td>Any new rash &rarr; stop and report &mdash; boxed warning for Stevens&ndash;Johnson syndrome; titrate up slowly</td></tr>
+<tr><th scope="row"><span class="sfx">-prost</span></th><td>Prostaglandins</td><td>Ripen the cervix and contract the uterus; hold carboprost in asthma &mdash; expect diarrhea, nausea and fever</td></tr>
+<tr><th scope="row"><span class="sfx">-ergonovine</span></th><td>Ergot alkaloid uterotonic</td><td>Stops postpartum bleeding; check BP before every dose &mdash; contraindicated in hypertension &amp; preeclampsia</td></tr>
+<tr><th scope="row"><span class="sfx">-caine</span></th><td>Local anesthetics</td><td>Watch for systemic toxicity, allergy</td></tr>
 </tbody></table></div>
-
+</details>
+</div>
 
 <div class="foot">Drug Guide &middot; study summary only, <b>no dosing</b> &middot; always check the current package insert, your course materials and facility policy.</div>
-</div>
+</main>
 <button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">&#8593;</button>
 <script>window.DATA_V='7c17bece';
 
@@ -642,7 +661,6 @@ DG.get('index',function(IX){
         a.href='index.html?d='+encodeURIComponent(target);
         a.textContent=n;
         a.title='Open the '+target+' card';
-        a.style.cssText='color:inherit;text-decoration:underline dotted;text-underline-offset:2px';
         frag.appendChild(a);
       } else {
         frag.appendChild(document.createTextNode(n));
@@ -653,33 +671,65 @@ DG.get('index',function(IX){
   });
 });
 
-/* search filters the cards, the table rows and the section headings together */
+/* Show matching cards and restore the reader's open topics when search is cleared. */
 (function(){
-  var q=document.getElementById('q');
-  if(!q) return;
-  var cards=[].slice.call(document.querySelectorAll('.sxcard')),
-      rows =[].slice.call(document.querySelectorAll('tbody tr')),
-      secs =[].slice.call(document.querySelectorAll('h2.sxsec'));
-  var note=document.getElementById('sxnote');
-  function hay(c){return (c.textContent+' '+(c.getAttribute('data-kw')||'')).toLowerCase();}
-  function run(){
-    var t=q.value.trim().toLowerCase(), shown=0;
-    cards.forEach(function(c){
-      var hit=!t||hay(c).indexOf(t)>-1;
-      c.style.display=hit?'':'none'; if(hit)shown++;});
-    rows.forEach(function(r){
-      r.style.display=(!t||r.textContent.toLowerCase().indexOf(t)>-1)?'':'none';});
-    secs.forEach(function(h){
-      var g=h.nextElementSibling;
-      if(!g||!g.classList.contains('sxgrid')) return;
-      var any=[].slice.call(g.children).some(function(c){return c.style.display!=='none';});
-      h.style.display=any?'':'none'; g.style.display=any?'':'none';
+  const field = document.getElementById('q');
+  const note = document.getElementById('sxnote');
+  const browseHeading = document.getElementById('suffix-topics');
+  const reference = document.getElementById('suffix-reference');
+  const normalize = value => value.toLowerCase().replace(/[–—−]/g, '-');
+  const topics = [...document.querySelectorAll('[data-suffix-topic]')].map(element => ({
+    element,
+    cards: [...element.querySelectorAll('.sxcard')].map(card => ({
+      card,
+      haystack: normalize(card.textContent + ' ' + card.dataset.kw)
+    }))
+  }));
+  let openBeforeSearch;
+
+  function filter(){
+    const query = field.value.trim();
+    const terms = query ? normalize(query).split(/\s+/) : [];
+    const searching = terms.length > 0;
+    if(searching && !openBeforeSearch) openBeforeSearch = topics.map(({element}) => element.open);
+    let matches = 0;
+    topics.forEach(({element, cards}, index) => {
+      let visible = 0;
+      for(const {card, haystack} of cards){
+        const match = terms.every(term => haystack.includes(term));
+        card.hidden = !match;
+        if(match) visible++;
+      }
+      matches += visible;
+      element.hidden = visible === 0;
+      if(searching) element.open = visible > 0;
+      else if(openBeforeSearch) element.open = openBeforeSearch[index];
     });
-    if(note) note.textContent = !t ? '' :
-      (shown ? shown+' suffix'+(shown===1?'':'es')+' matching "'+q.value.trim()+'"'
-             : 'No suffix matches "'+q.value.trim()+'". Try the class, a drug name, or what it does \u2014 potassium, asthma, antibiotic.');
+    reference.hidden = searching;
+    browseHeading.textContent = searching ? 'Search results' : 'Browse by topic';
+    note.textContent = searching
+      ? matches ? matches + (matches === 1 ? ' matching card' : ' matching cards')
+                : 'No matches. Try an ending, class, or drug name.'
+      : '';
+    if(!searching) openBeforeSearch = undefined;
   }
-  q.addEventListener('input',run);
+
+  function revealHash(){
+    const target = document.getElementById(location.hash.slice(1));
+    if(!target?.matches('.sx-topic, .sx-reference')) return;
+    if(field.value) {
+      field.value = '';
+      filter();
+    }
+    target.open = true;
+  }
+
+  field.addEventListener('input', filter);
+  window.addEventListener('hashchange', revealHash);
+  window.addEventListener('pageshow', () => {
+    filter();
+    revealHash();
+  });
 })();
 </script><script id="a11yJS">
 /* a table wider than the screen scrolls inside its own box rather than dragging
